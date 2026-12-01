@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Innova Bureau | Sistemas integrados com Inteligência Artificial</title>
+  <meta name="description" content="A Innova Bureau desenvolve sistemas integrados com Inteligência Artificial: automação de processos, integrações, agentes de IA e análise de dados para empresas que querem crescer com tecnologia." />
+  <meta name="theme-color" content="#0b1e4a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Innova Bureau | Sistemas integrados com IA" />
+  <meta property="og:description" content="Desenvolvemos sistemas integrados com Inteligência Artificial para acelerar a sua operação." />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M10 9h4v14h-4zM16 9h4l4 7-4 7h-4l4-7z' fill='white'/></svg>" />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 (build para navegador, sempre a versão 4 mais recente) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+
+      --color-brand-50: #eff6ff;
+      --color-brand-100: #dbeafe;
+      --color-brand-200: #bfdbfe;
+      --color-brand-300: #93c5fd;
+      --color-brand-400: #60a5fa;
+      --color-brand-500: #3b82f6;
+      --color-brand-600: #2563eb;
+      --color-brand-700: #1d4ed8;
+      --color-brand-800: #1e3a8a;
+      --color-brand-900: #0b1e4a;
+      --color-brand-950: #060f2b;
+      --color-accent: #22d3ee;
+    }
+
+    @layer base {
+      section[id] { scroll-margin-top: 5rem; }
+      ::selection { background: var(--color-brand-600); color: white; }
+    }
+
+    @utility text-gradient {
+      background-image: linear-gradient(90deg, var(--color-brand-400), var(--color-accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @utility bg-grid {
+      background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Animação de entrada (ativada via JS) */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .nav-link.is-active { color: var(--color-brand-400); }
+    #site-header.is-scrolled { background: rgb(6 15 43 / 0.85); backdrop-filter: blur(16px); box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.4); }
+    body.menu-open { overflow: hidden; }
+    .topic-chip { @apply rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-600 transition hover:border-brand-300 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400; }
+    .topic-chip[aria-pressed="true"] { @apply border-brand-600 bg-brand-600 text-white shadow-md shadow-brand-600/25; }
+    .nav-link.is-active::after { transform: scaleX(1); }
+
+    /* Seletor de idioma */
+    .lang-btn { @apply rounded-full px-2.5 py-1.5 text-slate-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-400; }
+    .lang-btn[aria-pressed="true"] { @apply bg-brand-600 text-white shadow-md shadow-brand-600/30; }
+
+    @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+    @keyframes pulse-ring { 0% { transform: scale(.8); opacity: .8 } 100% { transform: scale(2.2); opacity: 0 } }
+    @keyframes dash { to { stroke-dashoffset: 0; } }
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulse-ring 2.4s cubic-bezier(.2,.6,.4,1) infinite; }
+    .animate-dash { stroke-dasharray: 6 6; stroke-dashoffset: 120; animation: dash 4s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-float, .animate-pulse-ring, .animate-dash { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="bg-white font-sans text-slate-700 antialiased">
+  <a href="#conteudo" data-i18n="skip" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white">Pular para o conteúdo</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Navegação principal" data-i18n-aria="aria.mainNav">
+      <a href="#inicio" class="flex items-center gap-2.5" aria-label="Innova Bureau - início" data-i18n-aria="aria.home">
+        <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg shadow-brand-600/30">
+          <svg viewBox="0 0 32 32" class="size-5" aria-hidden="true"><path d="M8 7h4v18H8zM14 7h4l6 9-6 9h-4l6-9z" fill="white"/></svg>
+        </span>
+        <span class="logo-text font-display text-lg font-bold tracking-tight text-white transition-colors">Innova<span class="text-brand-400">Bureau</span></span>
+      </a>
+
+      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+        <li><a href="#sobre" data-i18n="nav.about" class="nav-link relative text-slate-200 transition-colors hover:text-brand-400 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform">Sobre</a></li>
+        <li><a href="#servicos" data-i18n="nav.services" class="nav-link relative text-slate-200 transition-colors hover:text-brand-400 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform">Serviços</a></li>
+        <li><a href="#metodo" data-i18n="nav.method" class="nav-link relative text-slate-200 transition-colors hover:text-brand-400 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform">Método</a></li>
+        <li><a href="#resultados" data-i18n="nav.results" class="nav-link relative text-slate-200 transition-colors hover:text-brand-400 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform">Resultados</a></li>
+        <li><a href="#faq" class="nav-link relative text-slate-200 transition-colors hover:text-brand-400 after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-left after:scale-x-0 after:bg-brand-500 after:transition-transform">FAQ</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Seletor de idioma -->
+        <div class="flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 text-xs font-semibold" role="group" aria-label="Idioma" data-i18n-aria="aria.lang">
+          <button type="button" class="lang-btn" data-lang="pt" lang="pt-BR" aria-pressed="true" title="Português">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+        <a href="#contato" data-i18n="cta.talk" class="hidden rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400 sm:inline-flex" data-cta="header-diagnostico">Falar com especialista</a>
+        <button id="menu-toggle" type="button" class="menu-btn grid size-10 place-items-center rounded-lg text-white transition hover:bg-white/10 lg:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+          <svg class="icon-open size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close hidden size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-brand-950/95 backdrop-blur-xl lg:hidden">
+      <ul class="space-y-1 px-4 py-4 text-base font-medium text-slate-200">
+        <li><a href="#sobre" data-i18n="nav.about" class="block rounded-lg px-3 py-2.5 hover:bg-white/5">Sobre</a></li>
+        <li><a href="#servicos" data-i18n="nav.services" class="block rounded-lg px-3 py-2.5 hover:bg-white/5">Serviços</a></li>
+        <li><a href="#metodo" data-i18n="nav.method" class="block rounded-lg px-3 py-2.5 hover:bg-white/5">Método</a></li>
+        <li><a href="#resultados" data-i18n="nav.results" class="block rounded-lg px-3 py-2.5 hover:bg-white/5">Resultados</a></li>
+        <li><a href="#faq" class="block rounded-lg px-3 py-2.5 hover:bg-white/5">FAQ</a></li>
+        <li class="pt-2"><a href="#contato" data-i18n="cta.talk" class="block rounded-full bg-brand-600 px-5 py-3 text-center font-semibold text-white">Falar com especialista</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== HERO / APRESENTAÇÃO ===================== -->
+    <section id="inicio" class="relative isolate overflow-hidden bg-brand-950 pt-32 pb-24 sm:pt-40 sm:pb-32">
+      <div class="bg-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
+      <div class="absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-brand-600/30 blur-[120px]"></div>
+      <div class="absolute -right-32 bottom-0 -z-10 size-[28rem] rounded-full bg-accent/15 blur-[120px]"></div>
+
+      <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div class="reveal">
+          <span class="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-brand-200 uppercase">
+            <span class="relative flex size-2"><span class="animate-pulse-ring absolute inline-flex size-full rounded-full bg-accent"></span><span class="relative inline-flex size-2 rounded-full bg-accent"></span></span>
+            <span data-i18n="hero.badge">Sistemas integrados com IA</span>
+          </span>
+
+          <h1 data-i18n="hero.title" class="mt-6 font-display text-4xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">Transforme sua operação com <span class="text-gradient">tecnologia inteligente</span></h1>
+
+          <p data-i18n="hero.lead" class="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">A <strong class="text-white">Innova Bureau</strong> desenvolve sistemas sob medida que conectam seus dados, automatizam processos e colocam a Inteligência Artificial para trabalhar a favor do seu negócio.</p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#servicos" class="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-7 py-4 text-base font-semibold text-white shadow-xl shadow-brand-600/40 transition hover:-translate-y-0.5 hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400" data-cta="hero-servicos">
+              <span data-i18n="hero.cta">Conhecer serviços</span>
+              <svg class="size-5 transition-transform group-hover:translate-y-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-6-6 6 6 6-6"/></svg>
+            </a>
+          </div>
+
+          <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400">
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="hero.check1">Sem compromisso</span></li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="hero.check2">Resposta em até 24h</span></li>
+            <li class="flex items-center gap-2"><svg class="size-4 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="hero.check3">Conformidade com a LGPD</span></li>
+          </ul>
+        </div>
+
+        <!-- Ilustração: hub de integração com IA -->
+        <div class="reveal relative mx-auto w-full max-w-lg" aria-hidden="true">
+          <div class="animate-float relative rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl backdrop-blur-xl">
+            <div class="flex items-center gap-1.5 pb-4">
+              <span class="size-3 rounded-full bg-white/20"></span><span class="size-3 rounded-full bg-white/20"></span><span class="size-3 rounded-full bg-white/20"></span>
+              <span data-i18n="ill.url" class="ml-3 text-xs text-slate-400">innova.ai / painel</span>
+            </div>
+            <svg viewBox="0 0 400 260" class="w-full">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+              </defs>
+              <g stroke="url(#g1)" stroke-width="2" fill="none" class="animate-dash">
+                <path d="M200 130 L70 50"/><path d="M200 130 L330 50"/><path d="M200 130 L60 200"/><path d="M200 130 L340 210"/><path d="M200 130 L200 20"/>
+              </g>
+              <circle cx="200" cy="130" r="44" fill="#1d4ed8"/>
+              <circle cx="200" cy="130" r="44" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="2"/>
+              <text data-i18n="ill.ai" x="200" y="137" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="22" fill="#fff">IA</text>
+              <g font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+                <rect x="30" y="32" width="80" height="34" rx="10" fill="#0f2a6b" stroke="#3b82f6" stroke-opacity=".5"/><text x="70" y="53">ERP</text>
+                <rect x="290" y="32" width="80" height="34" rx="10" fill="#0f2a6b" stroke="#3b82f6" stroke-opacity=".5"/><text x="330" y="53">CRM</text>
+                <rect x="20" y="184" width="80" height="34" rx="10" fill="#0f2a6b" stroke="#3b82f6" stroke-opacity=".5"/><text x="60" y="205">APIs</text>
+                <rect x="300" y="194" width="80" height="34" rx="10" fill="#0f2a6b" stroke="#3b82f6" stroke-opacity=".5"/><text data-i18n="ill.data" x="340" y="215">Dados</text>
+                <rect x="160" y="2" width="80" height="34" rx="10" fill="#0f2a6b" stroke="#22d3ee" stroke-opacity=".6"/><text x="200" y="23">Chatbots</text>
+              </g>
+            </svg>
+            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
+              <div class="rounded-xl bg-white/5 p-3"><p data-i18n="ill.k1" class="font-display text-base font-bold text-white">Integração</p><p data-i18n="ill.k1s" class="text-[11px] text-slate-400">sistemas conectados</p></div>
+              <div class="rounded-xl bg-white/5 p-3"><p data-i18n="ill.k2" class="font-display text-base font-bold text-white">Automação</p><p data-i18n="ill.k2s" class="text-[11px] text-slate-400">rotinas sem esforço</p></div>
+              <div class="rounded-xl bg-white/5 p-3"><p data-i18n="ill.k3" class="font-display text-base font-bold text-accent">Inteligência</p><p data-i18n="ill.k3s" class="text-[11px] text-slate-400">decisões com IA</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa de tecnologias -->
+      <div class="mx-auto mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <p data-i18n="tech.title" class="text-center text-xs font-semibold tracking-widest text-slate-500 uppercase">Tecnologias com que trabalhamos</p>
+        <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4 font-display text-lg font-semibold text-slate-400/80">
+          <li>Python</li><li>Node.js</li><li>LLMs</li><li>Cloud</li><li>APIs REST</li><li>Go</li><li>PHP</li><li>PostgreSQL</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="py-24 sm:py-32">
+      <div class="mx-auto grid max-w-7xl gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div class="reveal">
+          <p data-i18n="about.eyebrow" class="text-sm font-semibold tracking-widest text-brand-600 uppercase">Quem somos</p>
+          <h2 data-i18n="about.title" class="mt-3 font-display text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Tecnologia que conversa com o seu negócio</h2>
+          <p data-i18n="about.p1" class="mt-6 text-lg leading-relaxed text-slate-600">Somos uma empresa de tecnologia especializada no desenvolvimento de <strong class="text-brand-800">sistemas integrados com Inteligência Artificial</strong>. Unimos engenharia de software, dados e IA para eliminar retrabalho, conectar ferramentas isoladas e gerar decisões mais rápidas e precisas.</p>
+          <p data-i18n="about.p2" class="mt-4 leading-relaxed text-slate-600">Cada projeto nasce de um diagnóstico profundo da sua operação: entendemos o problema antes de escrever a primeira linha de código.</p>
+
+          <ul class="mt-10 grid gap-6 border-t border-slate-200 pt-8 sm:grid-cols-3">
+            <li><p data-i18n="about.h1" class="font-display text-xl font-bold text-brand-700">Sob medida</p><p data-i18n="about.h1s" class="mt-1 text-sm text-slate-500">Soluções pensadas para o seu negócio</p></li>
+            <li><p data-i18n="about.h2" class="font-display text-xl font-bold text-brand-700">Ponta a ponta</p><p data-i18n="about.h2s" class="mt-1 text-sm text-slate-500">Do diagnóstico ao suporte contínuo</p></li>
+            <li><p data-i18n="about.h3" class="font-display text-xl font-bold text-brand-700">Escalável</p><p data-i18n="about.h3s" class="mt-1 text-sm text-slate-500">Tecnologia que cresce com a empresa</p></li>
+          </ul>
+        </div>
+
+        <div class="reveal grid gap-5 sm:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/10">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m14.5-6.5-2 2m-7 7-2 2m11 0-2-2m-7-7-2-2"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3 data-i18n="val.1" class="mt-4 font-semibold text-brand-900">Missão</h3>
+            <p data-i18n="val.1d" class="mt-2 text-sm leading-relaxed text-slate-600">Tornar a IA acessível e útil no dia a dia das empresas brasileiras.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/10">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></svg></div>
+            <h3 data-i18n="val.2" class="mt-4 font-semibold text-brand-900">Segurança</h3>
+            <p data-i18n="val.2d" class="mt-2 text-sm leading-relaxed text-slate-600">Arquitetura segura e adequada à LGPD desde o primeiro dia.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/10">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg></div>
+            <h3 data-i18n="val.3" class="mt-4 font-semibold text-brand-900">Agilidade</h3>
+            <p data-i18n="val.3d" class="mt-2 text-sm leading-relaxed text-slate-600">Entregas em ciclos curtos, com valor visível a cada sprint.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-600/10">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-50 text-brand-600"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm11 10v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8"/></svg></div>
+            <h3 data-i18n="val.4" class="mt-4 font-semibold text-brand-900">Parceria</h3>
+            <p data-i18n="val.4d" class="mt-2 text-sm leading-relaxed text-slate-600">Time dedicado e suporte contínuo após a entrega.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section id="servicos" class="relative bg-slate-50 py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p data-i18n="nav.services" class="text-sm font-semibold tracking-widest text-brand-600 uppercase">Serviços</p>
+          <h2 data-i18n="svc.title" class="mt-3 font-display text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Soluções completas, do dado à decisão</h2>
+          <p data-i18n="svc.lead" class="mt-4 text-lg text-slate-600">Escolha por onde começar. Nosso time monta a solução ideal para o momento da sua empresa.</p>
+        </div>
+
+        <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card -->
+          <article class="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-600/10">
+            <div class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path stroke-linecap="round" d="M17.5 14v7M14 17.5h7"/></svg></div>
+            <h3 data-i18n="topic.custom" class="mt-6 font-display text-xl font-semibold text-brand-900">Sistemas sob medida</h3>
+            <p data-i18n="svc.custom.d" class="mt-3 flex-1 leading-relaxed text-slate-600">Plataformas web e mobile desenvolvidas para o seu fluxo, escaláveis e prontas para receber IA.</p>
+            <a href="#contato" data-servico="custom" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"><span data-i18n="svc.custom.cta">Quero um sistema sob medida</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-600/10">
+            <div class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 0 0-2 2v4m6-6h6m-6 0v18m6-18h4a2 2 0 0 1 2 2v4m-6-6v18m0 0h4a2 2 0 0 0 2-2v-4M15 21H9m0 0H5a2 2 0 0 1-2-2v-4m0-6v6m18-6v6"/></svg></div>
+            <h3 data-i18n="topic.integration.full" class="mt-6 font-display text-xl font-semibold text-brand-900">Integração de sistemas</h3>
+            <p data-i18n="svc.integration.d" class="mt-3 flex-1 leading-relaxed text-slate-600">Conectamos ERP, CRM, e-commerce e planilhas via APIs, eliminando digitação duplicada e silos de informação.</p>
+            <a href="#contato" data-servico="integration" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"><span data-i18n="svc.integration.cta">Integrar meus sistemas</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+
+          <article class="reveal group relative flex flex-col overflow-hidden rounded-2xl bg-brand-900 p-8 text-white shadow-2xl shadow-brand-900/30 transition hover:-translate-y-1">
+            <span data-i18n="svc.popular" class="absolute top-5 right-5 rounded-full bg-accent/20 px-3 py-1 text-xs font-semibold text-accent">Mais procurado</span>
+            <div class="absolute -right-16 -bottom-16 size-48 rounded-full bg-brand-500/30 blur-3xl" aria-hidden="true"></div>
+            <div class="grid size-12 place-items-center rounded-xl bg-white/10 text-accent ring-1 ring-white/20"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="3"/><path stroke-linecap="round" d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5M2 12v3m20-3v3"/></svg></div>
+            <h3 data-i18n="topic.agents.full" class="mt-6 font-display text-xl font-semibold">Agentes de IA &amp; Chatbots</h3>
+            <p data-i18n="svc.agents.d" class="mt-3 flex-1 leading-relaxed text-slate-300">Assistentes inteligentes treinados com os dados da sua empresa para atendimento, vendas e suporte interno 24/7.</p>
+            <a href="#contato" data-servico="agents" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white"><span data-i18n="svc.agents.cta">Criar meu agente de IA</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-600/10">
+            <div class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0 0 19 17.7M18.4 9A8 8 0 0 0 5 6.3"/></svg></div>
+            <h3 data-i18n="topic.automation.full" class="mt-6 font-display text-xl font-semibold text-brand-900">Automação de processos</h3>
+            <p data-i18n="svc.automation.d" class="mt-3 flex-1 leading-relaxed text-slate-600">RPA e fluxos inteligentes que executam tarefas repetitivas, leem documentos e aprovam etapas automaticamente.</p>
+            <a href="#contato" data-servico="automation" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"><span data-i18n="svc.automation.cta">Automatizar processos</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-600/10">
+            <div class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></div>
+            <h3 data-i18n="topic.data" class="mt-6 font-display text-xl font-semibold text-brand-900">Dados &amp; Analytics</h3>
+            <p data-i18n="svc.data.d" class="mt-3 flex-1 leading-relaxed text-slate-600">Dashboards e modelos preditivos para transformar dados dispersos em indicadores acionáveis.</p>
+            <a href="#contato" data-servico="data" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"><span data-i18n="svc.data.cta">Estruturar meus dados</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+
+          <article class="reveal group flex flex-col rounded-2xl border border-slate-200 bg-white p-8 transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-2xl hover:shadow-brand-600/10">
+            <div class="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg></div>
+            <h3 data-i18n="topic.consulting" class="mt-6 font-display text-xl font-semibold text-brand-900">Consultoria em IA</h3>
+            <p data-i18n="svc.consulting.d" class="mt-3 flex-1 leading-relaxed text-slate-600">Mapeamos oportunidades, priorizamos casos de uso por ROI e criamos o roadmap de adoção de IA.</p>
+            <a href="#contato" data-servico="consulting" class="servico-cta mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700"><span data-i18n="svc.consulting.cta">Solicitar consultoria</span> <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MÉTODO ===================== -->
+    <section id="metodo" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p data-i18n="method.eyebrow" class="text-sm font-semibold tracking-widest text-brand-600 uppercase">Como trabalhamos</p>
+          <h2 data-i18n="method.title" class="mt-3 font-display text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Do diagnóstico ao resultado em 4 etapas</h2>
+        </div>
+
+        <ol class="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
+          <div class="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 bg-gradient-to-r from-brand-200 via-brand-500 to-accent md:block" aria-hidden="true"></div>
+          <li class="reveal relative text-center">
+            <span class="relative mx-auto grid size-12 place-items-center rounded-full bg-brand-600 font-display text-lg font-bold text-white ring-8 ring-white">1</span>
+            <h3 data-i18n="method.1" class="mt-5 font-semibold text-brand-900">Diagnóstico</h3>
+            <p data-i18n="method.1d" class="mt-2 text-sm leading-relaxed text-slate-600">Imersão nos processos, sistemas e dados para identificar gargalos e oportunidades.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <span class="relative mx-auto grid size-12 place-items-center rounded-full bg-brand-600 font-display text-lg font-bold text-white ring-8 ring-white">2</span>
+            <h3 data-i18n="method.2" class="mt-5 font-semibold text-brand-900">Arquitetura</h3>
+            <p data-i18n="method.2d" class="mt-2 text-sm leading-relaxed text-slate-600">Desenho da solução, escolha das tecnologias e definição clara de escopo e prazos.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <span class="relative mx-auto grid size-12 place-items-center rounded-full bg-brand-600 font-display text-lg font-bold text-white ring-8 ring-white">3</span>
+            <h3 data-i18n="method.3" class="mt-5 font-semibold text-brand-900">Desenvolvimento</h3>
+            <p data-i18n="method.3d" class="mt-2 text-sm leading-relaxed text-slate-600">Sprints quinzenais com entregas testáveis e validação contínua com o seu time.</p>
+          </li>
+          <li class="reveal relative text-center">
+            <span class="relative mx-auto grid size-12 place-items-center rounded-full bg-accent font-display text-lg font-bold text-brand-950 ring-8 ring-white">4</span>
+            <h3 data-i18n="method.4" class="mt-5 font-semibold text-brand-900">Evolução</h3>
+            <p data-i18n="method.4d" class="mt-2 text-sm leading-relaxed text-slate-600">Monitoramento, suporte e melhoria contínua dos modelos de IA em produção.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS / DEPOIMENTOS ===================== -->
+    <section id="resultados" class="relative isolate overflow-hidden bg-brand-950 py-24 sm:py-32">
+      <div class="bg-grid absolute inset-0 -z-10 opacity-60"></div>
+      <div class="absolute top-0 left-1/4 -z-10 size-96 rounded-full bg-brand-600/25 blur-[120px]"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <p data-i18n="nav.results" class="text-sm font-semibold tracking-widest text-brand-300 uppercase">Resultados</p>
+          <h2 data-i18n="res.title" class="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">O que sua empresa ganha</h2>
+          <p data-i18n="res.lead" class="mt-4 text-lg text-slate-300">Benefícios que a integração de sistemas com Inteligência Artificial traz para o dia a dia da operação.</p>
+        </div>
+
+        <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-brand-400/40">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-500/20 text-accent ring-1 ring-white/10"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15A8 8 0 0 0 19 17.7M18.4 9A8 8 0 0 0 5 6.3"/></svg></div>
+            <h3 data-i18n="res.1" class="mt-5 font-display text-lg font-semibold text-white">Menos tarefas manuais</h3>
+            <p data-i18n="res.1d" class="mt-2 text-sm leading-relaxed text-slate-400">Automatização de rotinas repetitivas, com menos digitação e menos erros.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-brand-400/40">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-500/20 text-accent ring-1 ring-white/10"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M21 7v6m0-6h-6"/></svg></div>
+            <h3 data-i18n="res.2" class="mt-5 font-display text-lg font-semibold text-white">Redução dos custos operacionais</h3>
+            <p data-i18n="res.2d" class="mt-2 text-sm leading-relaxed text-slate-400">Liberação da equipe para atuar com mais foco no que gera valor.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-brand-400/40">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-500/20 text-accent ring-1 ring-white/10"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg></div>
+            <h3 data-i18n="res.3" class="mt-5 font-display text-lg font-semibold text-white">Atendimento mais ágil</h3>
+            <p data-i18n="res.3d" class="mt-2 text-sm leading-relaxed text-slate-400">Respostas rápidas aos clientes, 24 horas por dia, com agentes de IA.</p>
+          </li>
+          <li class="reveal rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-brand-400/40">
+            <div class="grid size-11 place-items-center rounded-xl bg-brand-500/20 text-accent ring-1 ring-white/10"><svg class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></div>
+            <h3 data-i18n="res.4" class="mt-5 font-display text-lg font-semibold text-white">Decisões baseadas em dados</h3>
+            <p data-i18n="res.4d" class="mt-2 text-sm leading-relaxed text-slate-400">Informações integradas e indicadores em tempo real para decidir com segurança.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="py-24 sm:py-32">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center">
+          <p data-i18n="faq.eyebrow" class="text-sm font-semibold tracking-widest text-brand-600 uppercase">Dúvidas frequentes</p>
+          <h2 data-i18n="faq.title" class="mt-3 font-display text-3xl font-bold tracking-tight text-brand-900 sm:text-4xl">Perguntas comuns</h2>
+        </div>
+
+        <div class="reveal mt-12 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+          <details class="group p-6" name="faq" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-900"><span data-i18n="faq.1q">Preciso trocar os sistemas que já uso?</span><span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+            <p data-i18n="faq.1a" class="mt-3 leading-relaxed text-slate-600">Não. Nosso foco é integrar e potencializar o que você já tem. Só recomendamos substituições quando há ganho claro.</p>
+          </details>
+          <details class="group p-6" name="faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-900"><span data-i18n="faq.2q">Meus dados ficam seguros com IA?</span><span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+            <p data-i18n="faq.2a" class="mt-3 leading-relaxed text-slate-600">Sim. Trabalhamos com controle de acesso, criptografia e políticas alinhadas à LGPD. Seus dados não são usados para treinar modelos de terceiros.</p>
+          </details>
+          <details class="group p-6" name="faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-900"><span data-i18n="faq.3q">O diagnóstico é realmente gratuito?</span><span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600 transition group-open:rotate-45" aria-hidden="true">+</span></summary>
+            <p data-i18n="faq.3a" class="mt-3 leading-relaxed text-slate-600">Sim. É uma conversa de 1 hora com um especialista, sem compromisso, para mapear oportunidades no seu negócio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO / ENGAJAMENTO ===================== -->
+    <section id="contato" class="relative py-24 sm:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="reveal relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-6 py-14 shadow-2xl shadow-brand-900/30 sm:px-12 lg:py-20">
+          <div class="bg-grid absolute inset-0 -z-10 opacity-50"></div>
+          <div class="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-accent/25 blur-[100px]"></div>
+
+          <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 data-i18n="contact.title" class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Pronto para colocar a IA para trabalhar no seu negócio?</h2>
+              <p data-i18n="contact.lead" class="mt-5 text-lg leading-relaxed text-brand-100">Agende um diagnóstico gratuito de 1 hora. Você sai da conversa com um mapa de oportunidades — mesmo que decida não seguir com a gente.</p>
+              <ul class="mt-8 space-y-3 text-brand-100">
+                <li class="flex gap-3"><svg class="size-6 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="contact.b1">Análise dos seus processos atuais</span></li>
+                <li class="flex gap-3"><svg class="size-6 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="contact.b2">Casos de uso de IA priorizados por retorno</span></li>
+                <li class="flex gap-3"><svg class="size-6 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg><span data-i18n="contact.b3">Estimativa inicial de prazo e investimento</span></li>
+              </ul>
+            </div>
+
+            <div id="contact-card" class="relative rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+              <div class="flex items-center gap-4">
+                <span class="relative grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-600/30">
+                  <span class="animate-pulse-ring absolute inset-0 rounded-2xl bg-brand-500/40" aria-hidden="true"></span>
+                  <svg class="relative size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
+                </span>
+                <div>
+                  <h3 data-i18n="card.title" class="font-display text-xl font-semibold text-brand-900">Fale direto com um especialista</h3>
+                  <p data-i18n="card.sub" class="text-sm text-slate-500">Um e-mail é tudo o que você precisa para começar.</p>
+                </div>
+              </div>
+
+              <!-- Passo 1: assunto -->
+              <p class="mt-7 flex items-center gap-2 text-sm font-semibold text-brand-900"><span class="grid size-6 place-items-center rounded-full bg-brand-50 text-xs text-brand-700">1</span><span data-i18n="card.step1">Sobre o que você quer conversar?</span></p>
+              <div id="topic-chips" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Assunto do e-mail" data-i18n-aria="aria.topics">
+                <button type="button" data-topic="rec" aria-pressed="true" class="topic-chip" data-i18n="topic.rec">Quero uma recomendação</button>
+                <button type="button" data-topic="custom" aria-pressed="false" class="topic-chip" data-i18n="topic.custom">Sistemas sob medida</button>
+                <button type="button" data-topic="integration" aria-pressed="false" class="topic-chip" data-i18n="topic.integration">Integração</button>
+                <button type="button" data-topic="agents" aria-pressed="false" class="topic-chip" data-i18n="topic.agents">Agentes de IA</button>
+                <button type="button" data-topic="automation" aria-pressed="false" class="topic-chip" data-i18n="topic.automation">Automação</button>
+                <button type="button" data-topic="data" aria-pressed="false" class="topic-chip" data-i18n="topic.data">Dados &amp; Analytics</button>
+                <button type="button" data-topic="consulting" aria-pressed="false" class="topic-chip" data-i18n="topic.consulting">Consultoria em IA</button>
+              </div>
+
+              <!-- Passo 2: e-mail -->
+              <p class="mt-7 flex items-center gap-2 text-sm font-semibold text-brand-900"><span class="grid size-6 place-items-center rounded-full bg-brand-50 text-xs text-brand-700">2</span><span data-i18n="card.step2">Envie seu e-mail para</span></p>
+              <div class="mt-3 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50/60 p-2 pl-4">
+                <span class="min-w-0 flex-1 truncate font-display text-lg font-semibold text-brand-800 sm:text-xl">contato@innb.com.br</span>
+                <button id="copy-email" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-brand-700 shadow-sm ring-1 ring-brand-100 transition hover:bg-brand-600 hover:text-white" data-cta="contato-copiar-email">
+                  <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                  <span class="copy-label" data-i18n="card.copy">Copiar</span>
+                </button>
+              </div>
+
+              <a id="mailto-cta" href="mailto:contato@innb.com.br?subject=Diagn%C3%B3stico%20gratuito" class="group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-4 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:bg-brand-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-400" data-cta="contato-enviar-email">
+                <span data-i18n="card.write">Escrever e-mail agora</span>
+                <svg class="size-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <p data-i18n="card.writeHint" class="mt-2 text-center text-xs text-slate-500">Abre seu programa de e-mail com uma mensagem já estruturada.</p>
+
+              <!-- Dica -->
+              <div class="mt-6 rounded-xl border border-dashed border-slate-200 p-4">
+                <p data-i18n="card.tip" class="text-sm font-semibold text-brand-900">Para agilizar, conte no e-mail:</p>
+                <ul class="mt-2 grid gap-1.5 text-sm text-slate-600 sm:grid-cols-2">
+                  <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="card.tip1">Nome e empresa</span></li>
+                  <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="card.tip2">Seu principal desafio</span></li>
+                  <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="card.tip3">Sistemas que já usa</span></li>
+                  <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span><span data-i18n="card.tip4">Telefone ou WhatsApp</span></li>
+                </ul>
+              </div>
+
+              <p class="mt-5 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <svg class="size-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                <span data-i18n="card.sla">Respondemos em até 24 horas úteis.</span>
+              </p>
+              <p id="copy-status" class="sr-only" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="border-t border-slate-200 bg-slate-50">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
+      <div class="md:col-span-2">
+        <a href="#inicio" class="flex items-center gap-2.5">
+          <span class="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700"><svg viewBox="0 0 32 32" class="size-5" aria-hidden="true"><path d="M8 7h4v18H8zM14 7h4l6 9-6 9h-4l6-9z" fill="white"/></svg></span>
+          <span class="font-display text-lg font-bold text-brand-900">Innova<span class="text-brand-600">Bureau</span></span>
+        </a>
+        <p data-i18n="footer.about" class="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">Desenvolvimento de sistemas integrados com Inteligência Artificial para empresas que querem crescer com tecnologia.</p>
+      </div>
+      <nav aria-label="Rodapé" data-i18n-aria="aria.footer">
+        <h4 data-i18n="footer.nav" class="text-sm font-semibold text-brand-900">Navegação</h4>
+        <ul class="mt-4 space-y-2 text-sm text-slate-600">
+          <li><a href="#sobre" data-i18n="nav.about" class="hover:text-brand-600">Sobre</a></li>
+          <li><a href="#servicos" data-i18n="nav.services" class="hover:text-brand-600">Serviços</a></li>
+          <li><a href="#metodo" data-i18n="nav.method" class="hover:text-brand-600">Método</a></li>
+          <li><a href="#resultados" data-i18n="nav.results" class="hover:text-brand-600">Resultados</a></li>
+          <li><a href="#faq" class="hover:text-brand-600">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h4 data-i18n="footer.contact" class="text-sm font-semibold text-brand-900">Contato</h4>
+        <ul class="mt-4 space-y-2 text-sm text-slate-600">
+          <li><a href="mailto:contato@innb.com.br" class="hover:text-brand-600">contato@innb.com.br</a></li>
+          <li data-i18n="footer.country">Brasil</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+      © <span id="year"></span> Innova Bureau. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- Voltar ao topo -->
+  <a href="#inicio" id="back-to-top" class="pointer-events-none fixed right-5 bottom-5 z-40 grid size-12 translate-y-4 place-items-center rounded-full bg-brand-600 text-white opacity-0 shadow-xl shadow-brand-600/40 transition hover:bg-brand-500" aria-label="Voltar ao topo" data-i18n-aria="aria.top">
+    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></svg>
+  </a>
+
+  <script>
+    /**
+     * Innova Bureau — interações da landing page
+     * JavaScript puro (ES2023+), sem dependências.
+     */
+    (() => {
+      'use strict';
+
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+      const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* =====================================================================
+       * Idiomas (PT / EN)
+       * O português fica no próprio HTML (padrão e melhor para SEO); o inglês
+       * fica no dicionário abaixo. Elementos com data-i18n trocam o conteúdo,
+       * e data-i18n-aria troca o aria-label.
+       * ===================================================================== */
+      const EN = {
+        'meta.title': 'Innova Bureau | AI-powered integrated systems',
+        'meta.description': 'Innova Bureau builds AI-powered integrated systems: process automation, integrations, AI agents and data analytics for companies that want to grow with technology.',
+        'meta.ogTitle': 'Innova Bureau | AI-powered integrated systems',
+        'meta.ogDescription': 'We build AI-powered integrated systems to accelerate your operations.',
+
+        'aria.mainNav': 'Main navigation',
+        'aria.home': 'Innova Bureau - home',
+        'aria.lang': 'Language',
+        'aria.topics': 'Email subject',
+        'aria.footer': 'Footer',
+        'aria.top': 'Back to top',
+
+        'skip': 'Skip to content',
+        'nav.about': 'About',
+        'nav.services': 'Services',
+        'nav.method': 'Method',
+        'nav.results': 'Results',
+        'cta.talk': 'Talk to an expert',
+
+        'hero.badge': 'AI-powered integrated systems',
+        'hero.title': 'Transform your operations with <span class="text-gradient">intelligent technology</span>',
+        'hero.lead': '<strong class="text-white">Innova Bureau</strong> builds custom systems that connect your data, automate processes and put Artificial Intelligence to work for your business.',
+        'hero.cta': 'Explore services',
+        'hero.check1': 'No commitment',
+        'hero.check2': 'Reply within 24h',
+        'hero.check3': 'LGPD compliant',
+
+        'ill.url': 'innova.ai / dashboard',
+        'ill.ai': 'AI',
+        'ill.data': 'Data',
+        'ill.k1': 'Integration',
+        'ill.k1s': 'connected systems',
+        'ill.k2': 'Automation',
+        'ill.k2s': 'effortless routines',
+        'ill.k3': 'Intelligence',
+        'ill.k3s': 'AI-driven decisions',
+
+        'tech.title': 'Technologies we work with',
+
+        'about.eyebrow': 'Who we are',
+        'about.title': 'Technology that speaks your business language',
+        'about.p1': 'We are a technology company specialized in building <strong class="text-brand-800">AI-powered integrated systems</strong>. We combine software engineering, data and AI to eliminate rework, connect isolated tools and enable faster, more accurate decisions.',
+        'about.p2': 'Every project starts with an in-depth assessment of your operations: we understand the problem before writing the first line of code.',
+        'about.h1': 'Tailor-made',
+        'about.h1s': 'Solutions designed for your business',
+        'about.h2': 'End to end',
+        'about.h2s': 'From assessment to ongoing support',
+        'about.h3': 'Scalable',
+        'about.h3s': 'Technology that grows with your company',
+
+        'val.1': 'Mission',
+        'val.1d': 'Make AI accessible and useful in the everyday work of businesses.',
+        'val.2': 'Security',
+        'val.2d': 'Secure architecture, compliant with LGPD (Brazil’s data protection law) from day one.',
+        'val.3': 'Agility',
+        'val.3d': 'Short delivery cycles, with visible value every sprint.',
+        'val.4': 'Partnership',
+        'val.4d': 'A dedicated team and ongoing support after delivery.',
+
+        'svc.title': 'Complete solutions, from data to decision',
+        'svc.lead': 'Choose where to start. Our team builds the right solution for where your company is today.',
+        'svc.popular': 'Most popular',
+        'svc.custom.d': 'Web and mobile platforms built around your workflow, scalable and ready for AI.',
+        'svc.custom.cta': 'I want a custom system',
+        'svc.integration.d': 'We connect ERP, CRM, e-commerce and spreadsheets through APIs, eliminating duplicate data entry and information silos.',
+        'svc.integration.cta': 'Integrate my systems',
+        'svc.agents.d': 'Smart assistants trained on your company’s data for customer service, sales and internal support, 24/7.',
+        'svc.agents.cta': 'Build my AI agent',
+        'svc.automation.d': 'RPA and smart workflows that run repetitive tasks, read documents and approve steps automatically.',
+        'svc.automation.cta': 'Automate processes',
+        'svc.data.d': 'Dashboards and predictive models that turn scattered data into actionable metrics.',
+        'svc.data.cta': 'Structure my data',
+        'svc.consulting.d': 'We map opportunities, prioritize use cases by ROI and build your AI adoption roadmap.',
+        'svc.consulting.cta': 'Request consulting',
+
+        'topic.rec': 'I’d like a recommendation',
+        'topic.custom': 'Custom systems',
+        'topic.integration': 'Integration',
+        'topic.integration.full': 'Systems integration',
+        'topic.agents': 'AI agents',
+        'topic.agents.full': 'AI Agents &amp; Chatbots',
+        'topic.automation': 'Automation',
+        'topic.automation.full': 'Process automation',
+        'topic.data': 'Data &amp; Analytics',
+        'topic.consulting': 'AI consulting',
+
+        'method.eyebrow': 'How we work',
+        'method.title': 'From assessment to results in 4 steps',
+        'method.1': 'Assessment',
+        'method.1d': 'A deep dive into your processes, systems and data to find bottlenecks and opportunities.',
+        'method.2': 'Architecture',
+        'method.2d': 'Solution design, technology choices and a clear definition of scope and timelines.',
+        'method.3': 'Development',
+        'method.3d': 'Two-week sprints with testable deliveries and continuous validation with your team.',
+        'method.4': 'Evolution',
+        'method.4d': 'Monitoring, support and continuous improvement of AI models in production.',
+
+        'res.title': 'What your company gains',
+        'res.lead': 'The benefits that integrating systems with Artificial Intelligence brings to your day-to-day operations.',
+        'res.1': 'Fewer manual tasks',
+        'res.1d': 'Automation of repetitive routines, with less typing and fewer errors.',
+        'res.2': 'Lower operating costs',
+        'res.2d': 'Frees your team to focus on what creates value.',
+        'res.3': 'Faster customer service',
+        'res.3d': 'Quick answers to customers, 24 hours a day, with AI agents.',
+        'res.4': 'Data-driven decisions',
+        'res.4d': 'Integrated information and real-time metrics to decide with confidence.',
+
+        'faq.eyebrow': 'FAQ',
+        'faq.title': 'Common questions',
+        'faq.1q': 'Do I need to replace the systems I already use?',
+        'faq.1a': 'No. Our focus is on integrating and enhancing what you already have. We only recommend replacements when there is a clear benefit.',
+        'faq.2q': 'Is my data safe with AI?',
+        'faq.2a': 'Yes. We work with access control, encryption and policies aligned with LGPD (Brazil’s data protection law). Your data is never used to train third-party models.',
+        'faq.3q': 'Is the assessment really free?',
+        'faq.3a': 'Yes. It’s a 1-hour, no-commitment conversation with an expert to map opportunities in your business.',
+
+        'contact.title': 'Ready to put AI to work in your business?',
+        'contact.lead': 'Book a free 1-hour assessment. You’ll leave the conversation with a map of opportunities — even if you decide not to move forward with us.',
+        'contact.b1': 'Analysis of your current processes',
+        'contact.b2': 'AI use cases prioritized by return',
+        'contact.b3': 'Initial estimate of timeline and investment',
+
+        'card.title': 'Talk directly to an expert',
+        'card.sub': 'An email is all you need to get started.',
+        'card.step1': 'What would you like to talk about?',
+        'card.step2': 'Send your email to',
+        'card.copy': 'Copy',
+        'card.write': 'Write an email now',
+        'card.writeHint': 'Opens your email app with a pre-structured message.',
+        'card.tip': 'To speed things up, include in your email:',
+        'card.tip1': 'Name and company',
+        'card.tip2': 'Your main challenge',
+        'card.tip3': 'Systems you already use',
+        'card.tip4': 'Phone or WhatsApp',
+        'card.sla': 'We reply within 24 business hours.',
+
+        'footer.about': 'AI-powered integrated systems for companies that want to grow with technology.',
+        'footer.nav': 'Navigation',
+        'footer.contact': 'Contact',
+        'footer.country': 'Brazil',
+        'footer.rights': 'All rights reserved.',
+      };
+
+      // Textos usados só pelo JavaScript (menu, cópia e e-mail pré-preenchido)
+      const UI = {
+        pt: {
+          menuOpen: 'Abrir menu',
+          menuClose: 'Fechar menu',
+          copied: 'Copiado!',
+          copiedStatus: 'E-mail copiado para a área de transferência.',
+          mailSubject: (t) => `Diagnóstico gratuito — ${t}`,
+          mailBody: (t) => [
+            'Olá, equipe Innova Bureau!', '',
+            `Tenho interesse em: ${t}.`, '',
+            'Nome:', 'Empresa:', 'Telefone/WhatsApp:', 'Sistemas que usamos hoje:', '',
+            'Nosso principal desafio:', '', '',
+            'Enviado pelo site da Innova Bureau.',
+          ],
+          topics: {
+            rec: 'Ainda não sei — quero uma recomendação',
+            custom: 'Sistemas sob medida',
+            integration: 'Integração de sistemas',
+            agents: 'Agentes de IA & Chatbots',
+            automation: 'Automação de processos',
+            data: 'Dados & Analytics',
+            consulting: 'Consultoria em IA',
+          },
+        },
+        en: {
+          menuOpen: 'Open menu',
+          menuClose: 'Close menu',
+          copied: 'Copied!',
+          copiedStatus: 'Email copied to clipboard.',
+          mailSubject: (t) => `Free assessment — ${t}`,
+          mailBody: (t) => [
+            'Hello, Innova Bureau team!', '',
+            `I'm interested in: ${t}.`, '',
+            'Name:', 'Company:', 'Phone/WhatsApp:', 'Systems we use today:', '',
+            'Our main challenge:', '', '',
+            'Sent from the Innova Bureau website.',
+          ],
+          topics: {
+            rec: "I'm not sure yet — I'd like a recommendation",
+            custom: 'Custom systems',
+            integration: 'Systems integration',
+            agents: 'AI Agents & Chatbots',
+            automation: 'Process automation',
+            data: 'Data & Analytics',
+            consulting: 'AI consulting',
+          },
+        },
+      };
+
+      // Guarda o português original de cada elemento para poder voltar a ele
+      const metaDesc = $('meta[name="description"]');
+      const ogTitle = $('meta[property="og:title"]');
+      const ogDesc = $('meta[property="og:description"]');
+      const ogLocale = $('meta[property="og:locale"]');
+      const PT = {
+        'meta.title': document.title,
+        'meta.description': metaDesc.content,
+        'meta.ogTitle': ogTitle.content,
+        'meta.ogDescription': ogDesc.content,
+      };
+      $$('[data-i18n]').forEach((el) => { PT[el.dataset.i18n] ??= el.innerHTML.trim(); });
+      $$('[data-i18n-aria]').forEach((el) => { PT[el.dataset.i18nAria] ??= el.getAttribute('aria-label'); });
+
+      const LANGS = ['pt', 'en'];
+      let lang = 'pt';
+      const t = (key) => (lang === 'en' ? EN[key] ?? PT[key] : PT[key]);
+      const ui = () => UI[lang];
+
+      const storage = {
+        get: () => { try { return localStorage.getItem('innova-lang'); } catch { return null; } },
+        set: (v) => { try { localStorage.setItem('innova-lang', v); } catch { /* sem armazenamento */ } },
+      };
+
+      const detectLang = () => {
+        const fromUrl = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(fromUrl)) return fromUrl;
+        const saved = storage.get();
+        if (LANGS.includes(saved)) return saved;
+        // Sem preferência salva: português para navegadores em português, inglês para os demais
+        return (navigator.languages?.[0] ?? navigator.language ?? 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en';
+      };
+
+      /* ---------- Header: fundo ao rolar + botão "voltar ao topo" ---------- */
+      const header = $('#site-header');
+      const backToTop = $('#back-to-top');
+
+      const onScroll = () => {
+        const y = window.scrollY;
+        header.classList.toggle('is-scrolled', y > 24);
+        const show = y > 600;
+        backToTop.classList.toggle('opacity-0', !show);
+        backToTop.classList.toggle('translate-y-4', !show);
+        backToTop.classList.toggle('pointer-events-none', !show);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Menu mobile ---------- */
+      const toggle = $('#menu-toggle');
+      const mobileMenu = $('#mobile-menu');
+      const isMenuOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+      const setMenu = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? ui().menuClose : ui().menuOpen);
+        mobileMenu.classList.toggle('hidden', !open);
+        $('.icon-open', toggle).classList.toggle('hidden', open);
+        $('.icon-close', toggle).classList.toggle('hidden', !open);
+        document.body.classList.toggle('menu-open', open);
+        if (open) header.classList.add('is-scrolled');
+        else onScroll();
+      };
+
+      toggle.addEventListener('click', () => setMenu(!isMenuOpen()));
+      $$('a', mobileMenu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMenuOpen()) {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      // Fecha o menu se a tela for ampliada para desktop
+      matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+      /* ---------- Scroll spy: destaca o link da seção visível ---------- */
+      const navLinks = $$('.nav-link');
+      const sections = navLinks
+        .map((link) => document.getElementById(link.hash.slice(1)))
+        .filter(Boolean);
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((l) => {
+              const active = l.hash === `#${entry.target.id}`;
+              l.classList.toggle('is-active', active);
+              if (active) l.setAttribute('aria-current', 'location');
+              else l.removeAttribute('aria-current');
+            });
+          });
+        },
+        { rootMargin: '-45% 0px -50% 0px' }
+      );
+      sections.forEach((s) => spy.observe(s));
+
+      /* ---------- Animação de entrada ---------- */
+      const reveals = $$('.reveal');
+      if (prefersReducedMotion) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObs = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        reveals.forEach((el) => revealObs.observe(el));
+      }
+
+      /* ---------- Contadores animados ---------- */
+      const locale = () => (lang === 'en' ? 'en-US' : 'pt-BR');
+      const animateCounter = (el) => {
+        const target = Number(el.dataset.counter);
+        if (prefersReducedMotion) { el.textContent = target.toLocaleString(locale()); return; }
+        const duration = 1600;
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased).toLocaleString(locale());
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const counterObs = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      $$('[data-counter]').forEach((el) => counterObs.observe(el));
+
+      /* ---------- Contato por e-mail ---------- */
+      const CONTACT_EMAIL = 'contato@innb.com.br';
+      const chips = $$('#topic-chips .topic-chip');
+      const mailtoCta = $('#mailto-cta');
+      const copyBtn = $('#copy-email');
+      const copyStatus = $('#copy-status');
+      let topic = chips.find((c) => c.getAttribute('aria-pressed') === 'true')?.dataset.topic ?? 'rec';
+
+      // Monta o link mailto com assunto e um roteiro de mensagem no idioma atual
+      const buildMailto = () => {
+        const label = ui().topics[topic] ?? topic;
+        const subject = ui().mailSubject(label);
+        const body = ui().mailBody(label).join('\n');
+        // encodeURIComponent garante acentos e quebras de linha corretos (RFC 6068)
+        mailtoCta.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      };
+
+      const selectTopic = (value) => {
+        topic = value;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === value)));
+        buildMailto();
+      };
+
+      chips.forEach((chip) => chip.addEventListener('click', () => selectTopic(chip.dataset.topic)));
+
+      // CTAs dos cartões de serviço já selecionam o assunto correspondente
+      $$('.servico-cta').forEach((cta) =>
+        cta.addEventListener('click', () => {
+          selectTopic(cta.dataset.servico);
+          setTimeout(() => mailtoCta.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 700);
+        })
+      );
+
+      // Copiar e-mail (com alternativa para navegadores sem Clipboard API)
+      let copyTimer;
+      copyBtn.addEventListener('click', async () => {
+        const label = $('.copy-label', copyBtn);
+        try {
+          await navigator.clipboard.writeText(CONTACT_EMAIL);
+        } catch {
+          const tmp = Object.assign(document.createElement('textarea'), { value: CONTACT_EMAIL });
+          document.body.append(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          tmp.remove();
+        }
+        label.textContent = ui().copied;
+        copyStatus.textContent = ui().copiedStatus;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { label.innerHTML = t('card.copy'); copyStatus.textContent = ''; }, 2000);
+      });
+
+      /* ---------- Aplicar idioma ---------- */
+      const langBtns = $$('.lang-btn');
+
+      const applyLang = (next, { persist = false } = {}) => {
+        lang = LANGS.includes(next) ? next : 'pt';
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+
+        $$('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+        $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+
+        document.title = t('meta.title');
+        metaDesc.content = t('meta.description');
+        ogTitle.content = t('meta.ogTitle');
+        ogDesc.content = t('meta.ogDescription');
+        ogLocale.content = lang === 'en' ? 'en_US' : 'pt_BR';
+
+        langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+        toggle.setAttribute('aria-label', isMenuOpen() ? ui().menuClose : ui().menuOpen);
+        buildMailto();
+
+        if (persist) {
+          storage.set(lang);
+          // Mantém a URL compartilhável (?lang=en) sem recarregar a página
+          const url = new URL(location.href);
+          if (lang === 'en') url.searchParams.set('lang', 'en');
+          else url.searchParams.delete('lang');
+          history.replaceState(null, '', url);
+        }
+      };
+
+      langBtns.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          if (btn.dataset.lang === lang) return;
+          applyLang(btn.dataset.lang, { persist: true });
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'language_change', idioma: lang });
+        })
+      );
+
+      applyLang(detectLang());
+
+      /* ---------- Rastreamento de CTAs (pronto para GA4 / GTM) ---------- */
+      document.addEventListener('click', (e) => {
+        const cta = e.target.closest('[data-cta], [data-servico]');
+        if (!cta) return;
+        const label = cta.dataset.cta ?? `servico:${cta.dataset.servico}`;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'cta_click', cta_label: label, assunto: topic, idioma: lang });
+      });
+
+      /* ---------- Ano no rodapé ---------- */
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
